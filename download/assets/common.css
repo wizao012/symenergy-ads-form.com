@@ -1,0 +1,74 @@
+:root {
+  --ink: #122f3d;
+  --muted: #526b75;
+  --teal: #008e99;
+  --deep: #00747e;
+  --brand: #00a6b5;
+  --rule: #dce8e9;
+  --shell: 1160px;
+  font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,"Noto Sans CJK JP",system-ui,sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ul, ol, dl, dd, fieldset, figure { margin: 0; }
+body { min-height:100vh; display:flex; flex-direction:column; font-size: 16px; line-height: 1.75; }
+main { flex: 1; }
+ul, ol, fieldset { padding:0; border:0; list-style:none; min-width:0; }
+button,input,select { font:inherit; color:inherit; }
+button { padding:0; border:0; background:none; cursor:pointer; line-height:1.4; }
+button:disabled { cursor:default; }
+button,a,input { -webkit-tap-highlight-color:transparent; touch-action: manipulation; }
+button, a { transition:color .16s, background-color .16s, box-shadow .16s, border-color .16s, transform .16s; }
+a { color:var(--deep); text-underline-offset:3px; }
+img { max-width:100%; height:auto; display:block; }
+h1,h2, strong, b { font-weight:700; }
+:focus-visible { outline:3px solid #006dab; outline-offset:4px; }
+::selection { background:#b6f2ec; color:#142e3e; }
+[hidden] { display:none!important; }
+.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.skip:focus { position:fixed; top:12px; left:12px; z-index:40; background:white; padding:8px 12px; }
+.wrap { width:min(var(--shell),calc(100% - 88px)); margin-inline:auto; }
+.icon { width:1.2em; height:1.2em; flex:none; stroke:currentColor; fill:none; stroke-width:1.85; stroke-linejoin:round; stroke-linecap:round; vertical-align:-.18em; }
+.site-head { background:white; border-bottom:1px solid var(--rule); }
+.site-head .wrap,.footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.site-head .wrap { min-height:78px; }
+.brand { flex-shrink:1; min-width:0; }
+.logo { width:282px; max-width:100%; }
+.phone { color:var(--deep); display:inline-flex; flex-direction:column; align-items:center; text-decoration:none; white-space:nowrap; line-height:1.25; }
+.phone-number { font:700 23px/1.15 Arial,sans-serif; display:flex; align-items:center; gap:7px; letter-spacing:.015em; }
+.phone-number .icon { width:20px; height:20px; stroke-width:2.1; }
+.hours { font-size:11px; color:var(--muted); margin-top:4px; letter-spacing:.045em; }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none; min-height:46px; border-radius:9px; padding:10px 21px; font-size:14px; line-height:1.45; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
+.primary { background:var(--teal); color:white; border:1px solid transparent; }
+.secondary { color:var(--deep); background:#fff; border:1px solid #b3d5d9; }
+.primary .icon,.secondary .icon { width:19px; height:19px; stroke-width:2; }
+.footer { background:white; border-top:1px solid var(--rule); color:var(--muted); }
+.footer .wrap { min-height:80px; font-size:12px; }
+.footer nav { display:flex; align-items:center; gap:26px; }
+.footer a { text-decoration:none; color:inherit; }
+.footer a .icon { width:13px; height:13px; margin-left:6px; }
+.footer small { font:12px/1.4 Arial,sans-serif; letter-spacing:.025em; }
+@media(hover:hover) {
+  .primary:not(:disabled):hover { background-color:var(--deep); transform:translateY(-1px); box-shadow:0 5px 13px #00647220; }
+  .secondary:hover { background:#edfafa; border-color:var(--teal); }
+  .footer a:hover, .phone:hover { color:var(--teal); text-decoration:underline; }
+}
+@media(max-width:990px) { .wrap { width:calc(100% - 48px); } }
+@media(max-width:700px) {
+  .wrap { width:calc(100% - 36px); }
+  .site-head .wrap { min-height:64px; gap:16px; }
+  .logo { width:215px; }
+  .phone-number { font-size:17px; gap:4px; }
+  .phone-number .icon { width:15px; height:15px; }
+  .hours { font-size:10px; margin-top:2px; letter-spacing:.015em; }
+  .footer .wrap { flex-direction:column; justify-content:center; gap:12px; padding:23px 0; }
+  .footer nav { gap:17px; }
+}
+@media(max-width:360px) { .wrap { width:calc(100% - 28px); } .phone-number{font-size:15px;} .hours { font-size:9px; } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; }
+}
