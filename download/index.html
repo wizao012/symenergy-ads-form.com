@@ -21,7 +21,7 @@
   <link rel="preload" href="./assets/cover.webp" as="image">
   <link rel="stylesheet" href="./assets/common.css">
   <link rel="stylesheet" href="./request.css">
-
+  <script src="./request.js" defer></script>
 </head>
 <body class="request">
 <a href="#main" class="skip">本文へ移動</a>
@@ -57,41 +57,51 @@
       </div>
     </section>
     <section class="card" aria-labelledby="form-caption" id="request">
-      <h2 id="form-caption"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>資料ダウンロード</h2>
-      <p class="note">資料の閲覧・ダウンロード用リンクを、ご入力のメールアドレスにお送りします。</p>
-      <div id="pending" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 1.8"/></svg>現在、資料請求の受付準備中です。</div>
-      <form id="guide-form" method="post" action="#" novalidate>
-        <fieldset disabled>
-          <div class="field">
-            <label for="company">会社名<span class="required">必須</span></label>
-            <input type="text" id="company" name="company" placeholder="株式会社〇〇" autocomplete="organization" maxlength="100" required aria-describedby="company-error">
-            <p class="error" id="company-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="name">お名前<span class="required">必須</span></label>
-            <input type="text" id="name" name="name" placeholder="山田 太郎" autocomplete="name" maxlength="70" required aria-describedby="name-error">
-            <p class="error" id="name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="email">メールアドレス<span class="required">必須</span></label>
-            <input type="email" id="email" name="email" placeholder="taro@example.co.jp" autocomplete="email" maxlength="254" required aria-describedby="email-error">
-            <p class="error" id="email-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="tel">電話番号<span class="required">必須</span></label>
-            <input type="tel" id="tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" maxlength="20" required aria-describedby="tel-error">
-            <p class="error" id="tel-error" hidden></p>
-          </div>
-          <p class="purpose">ご入力いただいた情報は、資料の送付や、お電話での電力サービスのご案内に使用します。</p>
-          <div class="agree">
-            <input type="checkbox" id="consent" name="consent" value="agreed" required aria-describedby="consent-error">
-            <label for="consent"><a href="https://symenergy.co.jp/privacypolicy/" target="_blank" rel="noopener noreferrer">プライバシーポリシー<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14"/></svg></a>に同意する</label>
-          </div>
-          <p class="error" id="consent-error" hidden></p>
-          <button class="primary send" type="submit" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.6"/><path d="m3 6 9 7 9-7"/></svg><span>メールで資料を受け取る</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
-        </fieldset>
-        <p id="form-error" class="error" role="alert" hidden></p>
-      </form>
+      <div id="entry">
+        <h2 id="form-caption"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>資料ダウンロード</h2>
+        <p class="note">資料の閲覧・ダウンロード用リンクを、ご入力のメールアドレスにお送りします。</p>
+        <div id="pending" role="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 1.8"/></svg>現在、資料請求の受付準備中です。</div>
+        <form id="guide-form" method="post" data-endpoint="" novalidate>
+          <fieldset disabled>
+            <div class="field">
+              <label for="companyName">会社名<span class="required">必須</span></label>
+              <input type="text" id="companyName" name="companyName" placeholder="株式会社〇〇" autocomplete="organization" maxlength="100" required aria-describedby="companyName-error">
+              <p class="error" id="companyName-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="personName">お名前<span class="required">必須</span></label>
+              <input type="text" id="personName" name="personName" placeholder="山田 太郎" autocomplete="name" maxlength="70" required aria-describedby="personName-error">
+              <p class="error" id="personName-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">メールアドレス<span class="required">必須</span></label>
+              <input type="email" id="email" name="email" placeholder="taro@example.co.jp" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+              <p class="error" id="email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="tel">電話番号<span class="required">必須</span></label>
+              <input type="tel" id="tel" name="tel" placeholder="03-1234-5678" autocomplete="tel" maxlength="20" required aria-describedby="tel-error">
+              <p class="error" id="tel-error" hidden></p>
+            </div>
+            <p class="purpose">ご入力いただいた情報は、資料の送付や、お電話での電力サービスのご案内に使用します。</p>
+            <div class="agree">
+              <input type="checkbox" id="consent" name="consent" value="agreed" required aria-describedby="consent-error">
+              <label for="consent"><a href="https://symenergy.co.jp/privacypolicy/" target="_blank" rel="noopener noreferrer">プライバシーポリシー<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14"/></svg></a>に同意する</label>
+            </div>
+            <p class="error" id="consent-error" hidden></p>
+            <button class="primary send" type="submit" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2.6"/><path d="m3 6 9 7 9-7"/></svg><span>メールで資料を受け取る</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+          </fieldset>
+          <p id="form-error" class="error" role="alert" tabindex="-1" hidden></p>
+        </form>
+      </div>
+      <div id="receipt" hidden>
+        <div class="success-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-width="2.7" d="m5 12 4.4 4.5L19 7"/></svg></div>
+        <h2 tabindex="-1">資料請求を受け付けました</h2>
+        <p>以下のメールアドレスに、資料の閲覧・ダウンロード用リンクをお送りします。</p>
+        <p class="destination" dir="ltr"></p>
+        <p>メールが届かない場合は、迷惑メールフォルダや入力したアドレスをご確認ください。</p>
+        <button class="secondary" type="button" id="edit-email">メールアドレスを修正する</button>
+      </div>
     </section>
   </div>
 </main>

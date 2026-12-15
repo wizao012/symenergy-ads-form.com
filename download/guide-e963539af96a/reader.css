@@ -71,8 +71,9 @@ h1 { font-size:clamp(23px,2.2vw,28px); line-height:1.5; letter-spacing:.03em; }
 .help .phone { flex-direction:row; gap:12px; }
 .help .hours { margin-top:0; font-size:12px; }
 .help .phone-number { font-size:21px; }
-.notice { position:fixed; z-index:9; bottom:calc(30px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--ink); color:white; border-radius:10px; font-size:14px; font-weight:600; padding:13px 21px; display:flex; gap:8px; align-items:center; white-space:nowrap; box-shadow:0 4px 12px #052c473b; }
-.notice .icon { color:#71eee0; }
+.notice { position:fixed; z-index:9; bottom:calc(30px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:var(--ink); color:white; border-radius:10px; font-size:14px; font-weight:600; padding:13px 21px; max-width:calc(100% - 28px); width:max-content; line-height:1.5; text-align:center; box-shadow:0 4px 12px #052c473b; }
+.notice .icon { color:#71eee0; margin-right:7px; }
+.notice span { display:block; color:#deedf0; font: 13px/1.55 Arial,sans-serif; padding-top:5px; user-select:all; overflow-wrap:anywhere; }
 dialog { border:0; padding:0; margin:auto; }
 dialog::backdrop { background:#0b1e2caa; }
 html:has(dialog[open]) { overflow:hidden; }
@@ -205,7 +206,7 @@ html:has(dialog[open]) { overflow:hidden; }
   @page { size:A4 landscape; margin:0; }
 }
 @media(max-width:400px) {
-  .section-name { text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; }
+  .section-name { text-wrap:balance; }
   .tools .pager button { width:33px; }
 }
 @media(max-width:350px) {

@@ -143,9 +143,10 @@
     try {
       await navigator.clipboard.writeText(url);
       const toast = find('.notice');
+      toast.querySelector('span').textContent = url;
       toast.hidden = false;
       clearTimeout(timer);
-      timer = setTimeout(() => { toast.hidden = true; }, 2400);
+      timer = setTimeout(() => { toast.hidden = true; }, 3800);
     } catch {
       const dialog = find('#copybox');
       const input = dialog.querySelector('input');
